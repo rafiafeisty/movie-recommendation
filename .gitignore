@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Datasets
+backend/data/*.csv
+
+# Env
+.env
+venv/

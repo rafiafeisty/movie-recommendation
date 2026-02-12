@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMagic | AI-Powered Recommendations</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Animated Background Elements -->
+        <div class="bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>MovieMagic</span>
+            </div>
+            <div class="tagline">Discover Your Next Favorite Film</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Find Movies</span>
+                    <span class="hero-subtitle">You'll Love</span>
+                </h1>
+                <p class="hero-description">
+                    Enter a movie you enjoy and get personalized recommendations based on plot, genre, and keywords.
+                </p>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-icon">
+                    </div>
+                    <input 
+                        type="text" 
+                        id="movieInput" 
+                        placeholder="Type a movie you like (e.g., The Dark Knight, Inception, Titanic)..."
+                        autocomplete="off"
+                    />
+                    <div class="search-actions">
+                        <button class="search-btn" onclick="getRecommendations()">
+                            <i class="fas fa-play"></i>
+                            Get Recommendations
+                        </button>
+                        <button class="random-btn" onclick="loadRandomMovie()">
+                            <i class="fas fa-random"></i>
+                            Surprise Me
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="popular-searches">
+                    <span>Popular: </span>
+                    <button class="tag" onclick="fillMovie('The Matrix')">The Matrix</button>
+                    <button class="tag" onclick="fillMovie('Pulp Fiction')">Pulp Fiction</button>
+                    <button class="tag" onclick="fillMovie('Parasite')">Parasite</button>
+                    <button class="tag" onclick="fillMovie('The Shawshank Redemption')">Shawshank Redemption</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="results-header">
+                    <h2 id="resultsTitle">Your Recommendations</h2>
+                    <div class="results-count" id="resultsCount">0 movies</div>
+                </div>
+                
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Analyzing movies and finding matches...</p>
+                </div>
+
+                <div class="results-grid" id="results"></div>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>No recommendations yet</h3>
+                    <p>Enter a movie title above to get personalized recommendations</p>
+                </div>
+
+                <div class="no-results" id="noResults">
+                    <div class="no-results-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>No matches found</h3>
+                    <p>Try a different movie title or check the spelling</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by AI • Over 45,000 movies in database</p>
+            <div class="footer-links">
+                <span><i class="fas fa-database"></i> TMDB Dataset</span>
+                <span><i class="fas fa-code"></i> FastAPI + TensorFlow</span>
+                <span><i class="fas fa-heart"></i> Made with ♥ for movie lovers</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
